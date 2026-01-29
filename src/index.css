@@ -1,3 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --neo-bg: #E0E7FF;
+  /* Periwinkleish */
+  --neo-white: #ffffff;
+  --neo-black: #050505;
+  --neo-shadow: 4px 4px 0px 0px #000000;
+  --neo-border: 2px solid #000000;
+}
+
+body {
+  background-color: var(--neo-bg);
+  color: var(--neo-black);
+  font-family: 'Space Mono', monospace;
+}
+
+/* --- OVERRIDES --- */
+
+/* App Container */
+.App,
+.min-h-screen {
+  background-color: var(--neo-bg) !important;
+  color: var(--neo-black) !important;
+}
+
+/* Global Text Reset */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+div {
+  font-family: 'Space Mono', monospace;
+}
+
+/* CARDS / CONTAINERS */
+/* Targetting dark mode containers from Tailwind */
+div[class*="bg-gray-900"],
+div[class*="bg-gray-800"],
+div[class*="bg-black"] {
+  background-color: var(--neo-white) !important;
+  border: var(--neo-border) !important;
+  box-shadow: var(--neo-shadow) !important;
+  border-radius: 4px !important;
+  color: var(--neo-black) !important;
+  backdrop-filter: none !important;
+}
+
+/* Remove transparency effects */
+.bg-gray-900\/50,
+.bg-gray-800\/50 {
+  background-color: var(--neo-white) !important;
+}
+
+/* TEXT COLORS */
+/* Default Text */
+.text-gray-300,
+.text-gray-400,
+.text-gray-500 {
+  color: #333333 !important;
+}
+
+/* Highlighting Logic from App */
+/* 1s and 0s in bit views */
+.text-white,
+.text-gray-200 {
+  color: #000000 !important;
+  font-weight: 800;
+  /* Bold for emphasis */
+}
+
+/* Dimmed values */
+.text-gray-600,
+.text-gray-700 {
+  color: #888888 !important;
+  font-weight: 400;
+}
+
+/* Accents - using Neobrutalist bold colors */
+/* Green */
+.text-green-400,
+.text-green-300,
+.text-emerald-400 {
+  color: #000 !important;
+  background-color: #4ade80;
+}
+
+/* Purple */
+.text-purple-400,
+.text-purple-300 {
+  color: #fff !important;
+  background-color: #8b5cf6;
+}
+
+/* Orange/Yellow */
+.text-orange-400,
+.text-orange-300 {
+  color: #000 !important;
+  background-color: #fbbf24;
+}
+
+.text-yellow-400,
+.text-yellow-300 {
+  color: #000 !important;
+  background-color: #fde047;
+}
+
+/* Cyan/Blue */
+.text-cyan-400,
+.text-cyan-300 {
+  color: #000 !important;
+  background-color: #22d3ee;
+}
+
+.text-blue-400 {
+  color: #fff !important;
+  background-color: #3b82f6;
+}
+
+
+/* BUTTONS */
+button {
+  background-color: #fff !important;
+  border: 2px solid #000 !important;
+  box-shadow: 2px 2px 0px 0px #000 !important;
+  color: #000 !important;
+  font-weight: bold;
+  border-radius: 0px !important;
+  text-transform: uppercase;
+  transition: transform 0.1s;
+}
+
+button:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px 0px #000 !important;
+  background-color: #fcd34d !important;
+  /* Yellow hover */
+}
+
+button:active:not(:disabled) {
+  transform: translate(0px, 0px);
+  box-shadow: 0px 0px 0px 0px #000 !important;
+}
+
+button[disabled] {
+  opacity: 0.5;
+  background-color: #e5e7eb !important;
+  color: #9ca3af !important;
+  box-shadow: none !important;
+  border-color: #9ca3af !important;
+  cursor: not-allowed;
+}
+
+
+/* INPUTS */
+input,
+select {
+  background-color: #fff !important;
+  border: 2px solid #000 !important;
+  color: #000 !important;
+  box-shadow: 3px 3px 0px 0px #000 !important;
+  border-radius: 0px !important;
+  font-family: 'Space Mono', monospace;
+  font-weight: bold;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  background-color: #fff !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px 0px #000 !important;
+}
+
+/* BORDERS and DIVIDERS */
+.border-b,
+.border-t,
+.border-r,
+.border-l,
+.border {
+  border-color: #000 !important;
+}
+
+hr {
+  border-color: #000 !important;
+  border-width: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--neo-bg);
+  border-left: 2px solid black;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000;
+  border: 2px solid var(--neo-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+/* Specific Fixes for Layouts that might break with Borders */
+/* We added borders to almost every div with background. 
+   Check for double borders or layout shifts if necessary. 
+   For now, we embrace the chaos of Brutalism. */
+
+svg path {
+  /* Try to force SVG icons to black */
+  fill: currentColor;
+}
+
+.text-gray-500 svg,
+.text-blue-400 svg {
+  /* Keep inheritance */
+}
